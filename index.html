@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>beers n burgers – Karlskoga</title>
+<meta name="claude:search" content="Demo website for a burger restaurant: a dark chalkboard-style page with a yellow accent, a big food photo hero, a tabbed menu with prices, a table booking form and contact details with opening hours. Mobile-first restaurant landing page.">
+<meta name="description" content="beers n burgers i Karlskoga. Saftiga burgare, kall öl, lunchdeal och afterwork. Boka bord online.">
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="57" cy="20" r="5"/><circle cx="76" cy="12" r="5"/><circle cx="66" cy="33" r="5"/>
+    <path d="M32 62c0-12 12-20 28-20s28 8 28 20z"/>
+    <rect x="32" y="68" width="56" height="7" rx="3.5"/>
+    <rect x="32" y="81" width="56" height="9" rx="4.5"/>
+    <path d="M32 96c4-3 6-3 9 0s6 3 9 0 6-3 9 0 6 3 9 0 6-3 9 0 6 3 10 0"/>
+    <path d="M32 102h56v4a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8z"/>
+    <path d="M32 70h-8v34h8"/>
+  </symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#hem" aria-label="beers n burgers, till startsidan">
+    <svg><use href="#logo"/></svg><span>beers n burgers</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Huvudmeny">
+    <a href="#meny">Meny</a>
+    <a href="#erbjudanden">Erbjudanden</a>
+    <a href="#boka">Boka bord</a>
+    <a href="#kontakt">Hitta hit</a>
+  </nav>
+  <a class="btn btn-sm head-cta" href="#boka">Boka bord</a>
+  <button class="burger-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Öppna meny"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="hem">
+  <picture class="hero-pic">
+    <source media="(max-width: 700px)" srcset="img/burger-cider.jpg">
+    <img class="hero-img" src="img/burger-paper.jpg" alt="Smashburgare med cheddar, bacon och picklad rödlök">
+  </picture>
+  <div class="hero-in">
+    <p class="kicker"><span class="dot" id="openDot"></span><span id="openNow">Karlskoga</span></p>
+    <h1>Riktiga burgare.<br>Kall öl.<br>Mitt i Karlskoga.</h1>
+    <p class="lead">Grovmalet nötkött, krispiga kanter och dubbel cheddar. Från lunch till afterwork, för en eller för hela gänget.</p>
+    <div class="cta-row">
+      <a class="btn" href="#boka">Boka bord</a>
+      <a class="btn btn-ghost" href="#meny">Se menyn</a>
+    </div>
+    <ul class="chips">
+      <li><b>119 kr</b> lunchdeal</li>
+      <li><b>199 kr</b> afterwork</li>
+      <li>Vegan &amp; vegetariskt</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band offers" id="erbjudanden">
+  <div class="wrap">
+    <h2>Tre skäl att komma förbi</h2>
+    <div class="offer-grid">
+      <article class="offer">
+        <p class="when">Tis–fre 11–14 · lör–sön 12–15</p>
+        <h3>Lunchdeal</h3>
+        <p class="price">119<small>:-</small> <span>/ 129:- helg</span></p>
+        <p>Valfri burgare med fries, mixed fries eller coleslaw, och tryffel-, garlic- eller chilidip.</p>
+      </article>
+      <article class="offer hot">
+        <p class="when">Tisdag–fredag 16–19</p>
+        <h3>After work</h3>
+        <p class="price">199<small>:-</small> <span>/ 159:- alkoholfri</span></p>
+        <p>Valfri burgare, fries, mixed fries eller coleslaw, valfri dip och en fatöl, ett glas vin eller Kopparberg cider. Med alkoholfri öl, vin eller cider 159 kr.</p>
+      </article>
+      <article class="offer">
+        <p class="when">Byts varje månad</p>
+        <h3>Månadens burgare</h3>
+        <p class="price">?</p>
+        <p>Kockens hemliga skapelse. Fråga personalen vad som ligger på grillen just nu.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-sec" aria-label="Bilder på maten">
+  <div class="wrap gal-head">
+    <h2>Smakprov</h2>
+    <div class="gal-nav">
+      <button class="round" id="galPrev" aria-label="Föregående bild">&#8592;</button>
+      <button class="round" id="galNext" aria-label="Nästa bild">&#8594;</button>
+    </div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0">
+    <figure><img src="img/burger-paper.jpg" alt="Smashburgare med cheddar, bacon och picklad rödlök på bakplåtspapper" loading="lazy"><figcaption>Smashad, krispig och dubbel cheddar</figcaption></figure>
+    <figure><img src="img/burger-bernard.jpg" alt="Burgare med karamelliserad lök och en öl i baren" loading="lazy"><figcaption>Burgare och öl i baren</figcaption></figure>
+    <figure><img src="img/burger-cider.jpg" alt="Burgare med smält ost och pommes, serverad med en flaska cider" loading="lazy"><figcaption>Med fries och en kall cider</figcaption></figure>
+  </div>
+</section>
+
+<section class="band menu-sec" id="meny">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>Meny</h2>
+      <p class="note">Allergier? Prata med personalen. Vi är en kontantfri restaurang.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="sizeBox" class="sizes" role="radiogroup" aria-label="Storlek på burgaren"></div>
+    <div class="menu-list" id="menuList" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band book-sec" id="boka">
+  <div class="wrap book-grid">
+    <div class="book-intro">
+      <h2>Boka bord</h2>
+      <p>Välj dag, tid och antal gäster. Är ni fler än 12? Ring oss så fixar vi plats.</p>
+      <a class="phone-big" href="tel:+46586757575">0586-75 75 75</a>
+      <div id="myBookings" class="my-bookings" hidden>
+        <h3>Dina bokningar</h3>
+        <ul id="bookingList"></ul>
+      </div>
+    </div>
+    <form class="book-form" id="bookForm" novalidate>
+      <fieldset>
+        <legend class="lbl">Antal gäster</legend>
+        <div class="stepper">
+          <button type="button" class="round" id="gMinus" aria-label="Färre gäster">−</button>
+          <output id="guests" aria-live="polite">2</output>
+          <button type="button" class="round" id="gPlus" aria-label="Fler gäster">+</button>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="lbl" for="date">Datum</label>
+        <input type="date" id="date" name="date" required>
+        <p class="err" id="date-err"></p>
+      </div>
+      <div class="field">
+        <span class="lbl" id="time-lbl">Tid</span>
+        <div class="slots" id="slots" role="radiogroup" aria-labelledby="time-lbl"></div>
+        <p class="err" id="time-err"></p>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label class="lbl" for="name">Namn</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <p class="err" id="name-err"></p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="phone">Telefon</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          <p class="err" id="phone-err"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="email">E-post <span class="opt">(för bekräftelse)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <p class="err" id="email-err"></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="msg">Övrigt <span class="opt">(allergier, barnstol, firande)</span></label>
+        <textarea id="msg" name="msg" rows="2"></textarea>
+      </div>
+      <button class="btn btn-wide" type="submit">Bekräfta bokning</button>
+      <p class="demo">Demo: bokningen sparas bara i den här webbläsaren och skickas inte till restaurangen.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band contact-sec" id="kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Hitta hit</h2>
+      <address>
+        <strong>beers n burgers</strong><br>
+        Hertigsgatan 6<br>
+        Karlskoga
+      </address>
+      <p class="contact-links">
+        <a class="btn btn-sm" href="tel:+46586757575">Ring 0586-75 75 75</a>
+        <a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Hertigsgatan+6+Karlskoga" target="_blank" rel="noopener">Vägbeskrivning</a>
+      </p>
+      <h3>Öppettider</h3>
+      <table class="hours" id="hours"></table>
+          </div>
+    <div class="map" id="map">
+      <div class="map-fallback">
+        <svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="300" fill="#1c1c1c"/>
+          <g stroke="#2e2e2e" stroke-width="14" fill="none">
+            <path d="M-10 90h420M-10 210h420M120-10v320M290-10v320"/>
+          </g>
+          <g stroke="#262626" stroke-width="6" fill="none"><path d="M-10 150h420M60-10l100 320M205-10v320"/></g>
+          <path d="M200 160c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z" fill="#f5b81c"/>
+          <circle cx="200" cy="118" r="8" fill="#121212"/>
+        </svg>
+        <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Hertigsgatan+6+Karlskoga" target="_blank" rel="noopener">Öppna i Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#hem"><svg><use href="#logo"/></svg><span>beers n burgers</span></a>
+    <p>Hertigsgatan 6, Karlskoga · 0586-75 75 75</p>
+    <p class="small">Demowebbplats. Priser enligt meny, med reservation för ändringar.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Snabbval">
+  <a href="tel:+46586757575"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Ring</a>
+  <a href="#meny"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Meny</a>
+  <a href="#boka" class="dock-cta">Boka bord</a>
+</nav>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <svg class="modal-logo"><use href="#logo"/></svg>
+    <h3 id="mTitle">Bordet är bokat!</h3>
+    <p id="mText"></p>
+    <p class="ref">Bokningsnummer <b id="mRef"></b></p>
+    <button class="btn btn-wide" id="mClose">Toppen</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
